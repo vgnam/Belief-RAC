@@ -1,0 +1,20 @@
+# MATE-4v8-9: 4 cameras, 8 targets, 9 obstacles.
+env: mate
+
+env_args:
+  mate_config: MATE-4v8-9.yaml
+  levels: 5 # 5 x 5 discrete camera actions
+  episode_limit: 500
+  frame_skip: 5
+  target_agent: greedy
+  target_agent_seed: 0
+  relative_coordinates: true
+  rescale_observation: true
+  repeat_reward_individual_done: true
+  coverage_reward: true
+  coverage_reward_coefficient: 1.0
+  reward_reduction: mean
+
+mate_num_cameras: 4
+mate_num_targets: 8
+mate_num_obstacles: 9

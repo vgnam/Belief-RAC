@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+results/
+wandb/
+*.pt
+*.pth
+*.th
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

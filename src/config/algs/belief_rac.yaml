@@ -1,0 +1,24 @@
+# Belief-RAC: infer the context online from local evidence.
+extends: rac
+name: "belief_rac"
+
+use_context_belief: True
+
+# Belief filter
+belief_hidden_dim: 64
+belief_temperature: 0.7 # divides the recurrent evidence logits
+belief_transition_stay: 0.98 # rho, Eq. (2)
+belief_prior_strength: 1.0 # beta, Eq. (2)
+belief_gumbel_tau: 1.0 # straight-through Gumbel-Softmax
+
+# Self-supervised transition and reward prediction
+belief_decoder_hidden_dim: 128
+belief_projection_dim: 16 # d_p = min(d_o, 16)
+belief_loss_weight: 1.0 # lambda_belief, Eq. (8)
+belief_reward_loss_weight: 1.0 # lambda_r
+belief_kl_weight: 0.0001 # lambda_kl
+belief_balance_weight: 0.02 # lambda_bal
+
+# Uncertainty-adaptive optimism, Eq. (6)
+belief_optimism_min: 0.1 # alpha_min
+belief_optimism_max: 1.0 # alpha_max

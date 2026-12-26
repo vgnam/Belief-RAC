@@ -1,0 +1,5 @@
+# Ablation: without the temporal prior (beta = 0).
+extends: belief_rac
+name: "belief_rac_wo_temporal_prior"
+
+belief_prior_strength: 0.0

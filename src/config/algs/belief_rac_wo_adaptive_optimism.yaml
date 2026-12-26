@@ -1,0 +1,6 @@
+# Ablation: without adaptive optimism (alpha = 0.5).
+extends: belief_rac
+name: "belief_rac_wo_adaptive_optimism"
+
+belief_optimism_min: 0.5
+belief_optimism_max: 0.5

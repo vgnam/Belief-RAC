@@ -1,0 +1,12 @@
+Belief-RAC
+
+This project extends and reuses code from:
+
+- RAC: C. Li, B. Bao, Y. Gao. "In-Context Fully Decentralized Cooperative
+  Multi-Agent Reinforcement Learning". NeurIPS 2025.
+- PyMARL (https://github.com/oxwhirl/pymarl), Apache License 2.0,
+  https://www.apache.org/licenses/LICENSE-2.0. Files derived from PyMARL
+  have been modified.
+
+Experiments run on MATE (https://github.com/XuehaiPan/mate), which is installed
+separately and keeps its own license.

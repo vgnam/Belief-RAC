@@ -1,0 +1,38 @@
+# Settings shared by every method. Merge order: default -> envs/ -> algs/.
+
+# --- Training budget and evaluation ---
+t_max: 500000 # environment steps
+test_interval: 20000 # evaluate every {} environment steps
+test_nepisode: 50 # episodes per evaluation
+test_greedy: True
+
+# --- Optimization ---
+gamma: 0.99
+lr: 0.0001
+optim_alpha: 0.99 # RMSProp alpha
+optim_eps: 0.00001 # RMSProp epsilon
+grad_norm_clip: 10
+
+# --- Hardware ---
+seed: 1
+use_cuda: True # falls back to CPU if no GPU is available
+device: 0
+buffer_cpu_only: True # keep the replay buffer in RAM
+
+# --- Logging and checkpoints ---
+log_interval: 5000
+runner_log_interval: 5000
+learner_log_interval: 5000
+local_results_path: "results"
+save_model: True
+save_model_interval: 10000
+checkpoint_path: "" # load a checkpoint from this directory
+load_step: 0 # 0 loads the latest checkpoint
+evaluate: False # evaluate the checkpoint and exit
+use_tensorboard: False
+use_wandb: False
+wandb_project: "belief-rac"
+wandb_entity: null
+wandb_group: null
+wandb_run_name: null # defaults to the generated run name
+wandb_mode: "online" # online, offline or disabled

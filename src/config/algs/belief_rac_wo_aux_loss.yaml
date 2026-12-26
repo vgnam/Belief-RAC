@@ -1,0 +1,5 @@
+# Ablation: without the belief auxiliary loss (lambda_belief = 0).
+extends: belief_rac
+name: "belief_rac_wo_aux_loss"
+
+belief_loss_weight: 0.0

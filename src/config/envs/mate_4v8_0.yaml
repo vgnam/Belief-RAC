@@ -1,0 +1,7 @@
+# MATE-4v8-0: 4 cameras, 8 targets, no obstacles.
+extends: mate_4v8_9
+
+env_args:
+  mate_config: MATE-4v8-0.yaml
+
+mate_num_obstacles: 0

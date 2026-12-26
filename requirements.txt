@@ -1,0 +1,14 @@
+# Tested with Python 3.11. Install a PyTorch build that matches your CUDA version.
+torch>=2.1
+numpy<2
+setuptools<81
+gym==0.22.0
+pygame>=2.5,<3
+PyYAML>=6,<7
+sacred>=0.8.2,<0.9
+cloudpickle
+matplotlib
+pytest
+tensorboardX>=2.6,<3 # optional, use_tensorboard=True
+wandb # optional, use_wandb=True
+git+https://github.com/XuehaiPan/mate.git#egg=mate

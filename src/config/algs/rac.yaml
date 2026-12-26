@@ -1,0 +1,15 @@
+# RAC: the context of a transition is the slot of its episodic return.
+extends: iql
+name: "rac"
+
+mac: "context_mac"
+learner: "context_q_learner"
+twin_agent: mate_entity_gru_twin # context-conditioned Q with a hyper-network head
+
+n_contexts: 10 # K
+mate_return_min: 0.0 # G_min
+mate_return_max: 1000.0 # G_max
+kl_weight: 0.5 # distillation of the context-conditioned Q into the local Q
+
+target_update_interval: null
+target_update_interval_steps: 10000 # environment steps

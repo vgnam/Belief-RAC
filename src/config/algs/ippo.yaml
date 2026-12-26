@@ -1,0 +1,42 @@
+# Independent PPO with separate recurrent actor and critic networks.
+name: "ippo"
+
+runner: "parallel"
+batch_size_run: 4 # parallel environments; one PPO batch = 4 episodes
+on_policy: True
+mac: "basic_mac"
+learner: "ippo_learner"
+agent_output_type: "pi_logits"
+mask_before_softmax: True
+
+# The policy explores by sampling; there is no epsilon floor.
+action_selector: "multinomial"
+epsilon_start: 0.0
+epsilon_finish: 0.0
+epsilon_anneal_time: 1
+
+lr: 0.0005
+critic_lr: 0.0005
+gae_lambda: 1.0
+ppo_adam_eps: 0.00001
+ppo_epochs: 16
+ppo_clip_param: 0.3
+ppo_value_clip: 10000.0
+ppo_value_loss_coefficient: 1.0
+ppo_entropy_coefficient: 0.05
+ppo_grad_norm_clip: 10.0
+
+# Actor and critic: 512-256 tanh MLP followed by a 256-unit GRU
+agent: rnn
+rnn_hidden_dim: 256
+agent_mlp_dims: [512, 256]
+agent_activation: tanh
+agent_recurrent: True
+agent_orthogonal_init: True
+critic_hidden_dim: 256
+critic_mlp_dims: [512, 256]
+critic_activation: tanh
+critic_recurrent: True
+critic_orthogonal_init: True
+obs_last_action: False
+obs_agent_id: False

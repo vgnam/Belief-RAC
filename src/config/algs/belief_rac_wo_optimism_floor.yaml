@@ -1,0 +1,6 @@
+# Ablation: without the optimism floor (alpha = u).
+extends: belief_rac
+name: "belief_rac_wo_optimism_floor"
+
+belief_optimism_min: 0.0
+belief_optimism_max: 1.0

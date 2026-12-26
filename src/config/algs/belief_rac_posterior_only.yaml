@@ -1,0 +1,6 @@
+# Ablation: posterior policy only (alpha = 0).
+extends: belief_rac
+name: "belief_rac_posterior_only"
+
+belief_optimism_min: 0.0
+belief_optimism_max: 0.0
